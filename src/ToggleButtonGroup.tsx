@@ -79,19 +79,15 @@ const propTypes = {
   vertical: PropTypes.bool,
 };
 
-const defaultProps = {
-  type: 'radio',
-  vertical: false,
-};
-
 const ToggleButtonGroup: ToggleButtonGroup<any> = (React.forwardRef(
   (props: ToggleButtonGroupProps<any>, ref) => {
     const {
       children,
-      type,
+      type = 'radio',
       name,
       value,
       onChange,
+      vertical = false,
       ...controlledProps
     } = useUncontrolled(props, {
       value: 'onChange',
@@ -148,7 +144,6 @@ const ToggleButtonGroup: ToggleButtonGroup<any> = (React.forwardRef(
 ) as unknown) as ToggleButtonGroup<any>;
 
 ToggleButtonGroup.propTypes = propTypes;
-ToggleButtonGroup.defaultProps = defaultProps as any;
 ToggleButtonGroup.Button = ToggleButton;
 
 export default ToggleButtonGroup;

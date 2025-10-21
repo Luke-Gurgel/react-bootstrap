@@ -35,8 +35,6 @@ export interface BsPrefixRefForwardingComponent<
     context?: any,
   ): React.ReactElement | null;
   propTypes?: any;
-  contextTypes?: any;
-  defaultProps?: Partial<P>;
   displayName?: string;
 }
 

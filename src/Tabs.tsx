@@ -89,12 +89,6 @@ const propTypes = {
   unmountOnExit: PropTypes.bool,
 };
 
-const defaultProps = {
-  variant: 'tabs',
-  mountOnEnter: false,
-  unmountOnExit: false,
-};
-
 function getDefaultActiveKey(children) {
   let defaultActiveKey;
   forEach(children, (child) => {
@@ -130,10 +124,11 @@ const Tabs = (props: TabsProps) => {
     id,
     onSelect,
     transition,
-    mountOnEnter,
-    unmountOnExit,
+    mountOnEnter = false,
+    unmountOnExit = false,
     children,
     activeKey = getDefaultActiveKey(children),
+    variant = 'tabs',
     ...controlledProps
   } = useUncontrolled(props, {
     activeKey: 'onSelect',
@@ -168,7 +163,6 @@ const Tabs = (props: TabsProps) => {
 };
 
 Tabs.propTypes = propTypes as any;
-Tabs.defaultProps = defaultProps as any;
 Tabs.displayName = 'Tabs';
 
 export default Tabs;

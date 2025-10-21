@@ -143,13 +143,6 @@ const propTypes = {
   ]),
 };
 
-const defaultProps = {
-  transition: Fade,
-  rootClose: false,
-  show: false,
-  placement: 'top',
-};
-
 function wrapRefs(props, arrowProps) {
   const { ref } = props;
   const { ref: aRef } = arrowProps;
@@ -161,8 +154,11 @@ function wrapRefs(props, arrowProps) {
 
 function Overlay({
   children: overlay,
-  transition,
+  transition = Fade,
   popperConfig = {},
+  rootClose = false,
+  show = false,
+  placement = 'top',
   ...outerProps
 }: OverlayProps) {
   const popperRef = useRef({});
@@ -231,6 +227,5 @@ function Overlay({
 }
 
 Overlay.propTypes = propTypes;
-Overlay.defaultProps = defaultProps;
 
 export default Overlay;

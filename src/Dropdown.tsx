@@ -120,10 +120,6 @@ const propTypes = {
   navbar: PropTypes.bool,
 };
 
-const defaultProps = {
-  navbar: false,
-};
-
 const Dropdown: Dropdown = (React.forwardRef((pProps: DropdownProps, ref) => {
   const {
     bsPrefix,
@@ -136,7 +132,7 @@ const Dropdown: Dropdown = (React.forwardRef((pProps: DropdownProps, ref) => {
     focusFirstItemOnShow,
     // Need to define the default "as" during prop destructuring to be compatible with styled-components github.com/react-bootstrap/react-bootstrap/issues/3595
     as: Component = 'div',
-    navbar: _4,
+    navbar: _4 = false,
     ...props
   } = useUncontrolled(pProps, { show: 'onToggle' });
 
@@ -191,7 +187,6 @@ const Dropdown: Dropdown = (React.forwardRef((pProps: DropdownProps, ref) => {
 
 Dropdown.displayName = 'Dropdown';
 Dropdown.propTypes = propTypes;
-Dropdown.defaultProps = defaultProps;
 
 Dropdown.Divider = DropdownDivider;
 Dropdown.Header = DropdownHeader;

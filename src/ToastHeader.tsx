@@ -35,11 +35,6 @@ const propTypes = {
   closeButton: PropTypes.bool,
 };
 
-const defaultProps = {
-  closeLabel: 'Close',
-  closeButton: true,
-};
-
 const ToastHeader: ToastHeader = React.forwardRef<
   HTMLDivElement,
   ToastHeaderProps
@@ -47,8 +42,8 @@ const ToastHeader: ToastHeader = React.forwardRef<
   (
     {
       bsPrefix,
-      closeLabel,
-      closeButton,
+      closeLabel = 'Close',
+      closeButton = true,
       className,
       children,
       ...props
@@ -84,6 +79,5 @@ const ToastHeader: ToastHeader = React.forwardRef<
 
 ToastHeader.displayName = 'ToastHeader';
 ToastHeader.propTypes = propTypes;
-ToastHeader.defaultProps = defaultProps;
 
 export default ToastHeader;

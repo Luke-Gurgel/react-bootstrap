@@ -123,15 +123,6 @@ const propTypes = {
   isChild: PropTypes.bool,
 };
 
-const defaultProps = {
-  min: 0,
-  max: 100,
-  animated: false,
-  isChild: false,
-  srOnly: false,
-  striped: false,
-};
-
 function getPercentage(now, min, max) {
   const percentage = ((now - min) / (max - min)) * 100;
   return Math.round(percentage * ROUND_PRECISION) / ROUND_PRECISION;
@@ -139,13 +130,13 @@ function getPercentage(now, min, max) {
 
 function renderProgressBar(
   {
-    min,
+    min = 0,
     now,
-    max,
+    max = 100,
     label,
-    srOnly,
-    striped,
-    animated,
+    srOnly = false,
+    striped = false,
+    animated = false,
     className,
     style,
     variant,
@@ -177,7 +168,7 @@ function renderProgressBar(
 renderProgressBar.propTypes = propTypes;
 
 const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
-  ({ isChild, ...props }: ProgressBarProps, ref) => {
+  ({ isChild = false, ...props }: ProgressBarProps, ref) => {
     props.bsPrefix = useBootstrapPrefix(props.bsPrefix, 'progress');
 
     if (isChild) {
@@ -228,6 +219,5 @@ const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
 
 ProgressBar.displayName = 'ProgressBar';
 ProgressBar.propTypes = propTypes;
-ProgressBar.defaultProps = defaultProps;
 
 export default ProgressBar;

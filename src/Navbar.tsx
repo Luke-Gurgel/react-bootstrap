@@ -145,17 +145,11 @@ const propTypes = {
   role: PropTypes.string,
 };
 
-const defaultProps = {
-  expand: true,
-  variant: 'light' as const,
-  collapseOnSelect: false,
-};
-
 const Navbar: Navbar = (React.forwardRef((props: NavbarProps, ref) => {
   const {
     bsPrefix: initialBsPrefix,
-    expand,
-    variant,
+    expand = true,
+    variant = 'light',
     bg,
     fixed,
     sticky,
@@ -166,7 +160,7 @@ const Navbar: Navbar = (React.forwardRef((props: NavbarProps, ref) => {
     expanded,
     onToggle,
     onSelect,
-    collapseOnSelect,
+    collapseOnSelect = false,
     ...controlledProps
   } = useUncontrolled(props, {
     expanded: 'onToggle',
@@ -228,7 +222,6 @@ const Navbar: Navbar = (React.forwardRef((props: NavbarProps, ref) => {
 }) as unknown) as Navbar;
 
 Navbar.propTypes = propTypes;
-Navbar.defaultProps = defaultProps;
 Navbar.displayName = 'Navbar';
 
 Navbar.Brand = NavbarBrand;

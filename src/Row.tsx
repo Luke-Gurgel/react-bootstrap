@@ -92,16 +92,12 @@ const propTypes = {
   xl: rowColumns,
 };
 
-const defaultProps = {
-  noGutters: false,
-};
-
 const Row: Row = React.forwardRef<HTMLDivElement, RowProps>(
   (
     {
       bsPrefix,
       className,
-      noGutters,
+      noGutters = false,
       // Need to define the default "as" during prop destructuring to be compatible with styled-components github.com/react-bootstrap/react-bootstrap/issues/3595
       as: Component = 'div',
       ...props
@@ -145,6 +141,5 @@ const Row: Row = React.forwardRef<HTMLDivElement, RowProps>(
 
 Row.displayName = 'Row';
 Row.propTypes = propTypes;
-Row.defaultProps = defaultProps;
 
 export default Row;

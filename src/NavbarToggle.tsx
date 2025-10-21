@@ -35,17 +35,13 @@ const propTypes = {
   as: PropTypes.elementType,
 };
 
-const defaultProps = {
-  label: 'Toggle navigation',
-};
-
 const NavbarToggle: NavbarToggle = React.forwardRef(
   (
     {
       bsPrefix,
       className,
       children,
-      label,
+      label = 'Toggle navigation',
       // Need to define the default "as" during prop destructuring to be compatible with styled-components github.com/react-bootstrap/react-bootstrap/issues/3595
       as: Component = 'button',
       onClick,
@@ -82,6 +78,5 @@ const NavbarToggle: NavbarToggle = React.forwardRef(
 
 NavbarToggle.displayName = 'NavbarToggle';
 NavbarToggle.propTypes = propTypes;
-NavbarToggle.defaultProps = defaultProps;
 
 export default NavbarToggle;
