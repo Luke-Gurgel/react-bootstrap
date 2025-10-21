@@ -79,23 +79,18 @@ const propTypes = {
   as: PropTypes.elementType,
 };
 
-const defaultProps = {
-  variant: 'primary',
-  active: false,
-  disabled: false,
-};
-
 const Button: Button = React.forwardRef(
   (
     {
       bsPrefix,
-      variant,
+      variant = 'primary',
       size,
-      active,
+      active = false,
       className,
       block,
       type,
       as,
+      disabled = false,
       ...props
     }: ButtonProps,
     ref,
@@ -139,6 +134,5 @@ const Button: Button = React.forwardRef(
 
 Button.displayName = 'Button';
 Button.propTypes = propTypes;
-Button.defaultProps = defaultProps;
 
 export default Button;

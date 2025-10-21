@@ -74,21 +74,25 @@ const propTypes = {
   onExited: PropTypes.func,
 };
 
-const defaultProps = {
-  in: false,
-  timeout: 300,
-  mountOnEnter: false,
-  unmountOnExit: false,
-  appear: false,
-};
-
 const fadeStyles = {
   [ENTERING]: 'show',
   [ENTERED]: 'show',
 };
 
 const Fade = React.forwardRef<Transition<any>, FadeProps>(
-  ({ className, children, ...props }, ref) => {
+  (
+    {
+      className,
+      children,
+      in: inProp = false,
+      timeout = 300,
+      mountOnEnter = false,
+      unmountOnExit = false,
+      appear = false,
+      ...props
+    },
+    ref,
+  ) => {
     const handleEnter = useCallback(
       (node) => {
         triggerBrowserReflow(node);
@@ -121,7 +125,6 @@ const Fade = React.forwardRef<Transition<any>, FadeProps>(
 );
 
 Fade.propTypes = propTypes as any;
-Fade.defaultProps = defaultProps;
 Fade.displayName = 'Fade';
 
 export default Fade;

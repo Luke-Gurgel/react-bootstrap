@@ -29,14 +29,10 @@ const propTypes = {
   role: PropTypes.string,
 };
 
-const defaultProps = {
-  role: 'toolbar',
-};
-
 const ButtonToolbar: ButtonToolbar = React.forwardRef<
   HTMLDivElement,
   ButtonToolbarProps
->(({ bsPrefix, className, ...props }, ref) => {
+>(({ bsPrefix, className, role = 'toolbar', ...props }, ref) => {
   const prefix = useBootstrapPrefix(bsPrefix, 'btn-toolbar');
 
   return <div {...props} ref={ref} className={classNames(className, prefix)} />;
@@ -44,5 +40,4 @@ const ButtonToolbar: ButtonToolbar = React.forwardRef<
 
 ButtonToolbar.displayName = 'ButtonToolbar';
 ButtonToolbar.propTypes = propTypes;
-ButtonToolbar.defaultProps = defaultProps;
 export default ButtonToolbar;

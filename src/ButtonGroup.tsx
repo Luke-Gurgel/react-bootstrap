@@ -50,20 +50,15 @@ const propTypes = {
   as: PropTypes.elementType,
 };
 
-const defaultProps = {
-  vertical: false,
-  toggle: false,
-  role: 'group',
-};
-
 const ButtonGroup: ButtonGroup = React.forwardRef(
   (
     {
       bsPrefix,
       size,
-      toggle,
-      vertical,
+      toggle = false,
+      vertical = false,
       className,
+      role = 'group',
       // Need to define the default "as" during prop destructuring to be compatible with styled-components github.com/react-bootstrap/react-bootstrap/issues/3595
       as: Component = 'div',
       ...rest
@@ -92,6 +87,5 @@ const ButtonGroup: ButtonGroup = React.forwardRef(
 
 ButtonGroup.displayName = 'ButtonGroup';
 ButtonGroup.propTypes = propTypes;
-ButtonGroup.defaultProps = defaultProps;
 
 export default ButtonGroup;

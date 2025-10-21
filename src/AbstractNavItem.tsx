@@ -46,10 +46,6 @@ const propTypes = {
   'aria-controls': PropTypes.string,
 };
 
-const defaultProps = {
-  disabled: false,
-};
-
 const AbstractNavItem: AbstractNavItem = React.forwardRef(
   (
     {
@@ -58,6 +54,7 @@ const AbstractNavItem: AbstractNavItem = React.forwardRef(
       eventKey,
       onSelect,
       onClick,
+      disabled = false,
       as: Component,
       ...props
     }: AbstractNavItemProps,
@@ -120,6 +117,5 @@ const AbstractNavItem: AbstractNavItem = React.forwardRef(
 );
 
 AbstractNavItem.propTypes = propTypes;
-AbstractNavItem.defaultProps = defaultProps;
 
 export default AbstractNavItem;

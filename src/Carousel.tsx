@@ -174,26 +174,6 @@ const propTypes = {
   nextLabel: PropTypes.string,
 };
 
-const defaultProps = {
-  slide: true,
-  fade: false,
-  controls: true,
-  indicators: true,
-
-  defaultActiveIndex: 0,
-  interval: 5000,
-  keyboard: true,
-  pause: 'hover' as CarouselProps['pause'],
-  wrap: true,
-  touch: true,
-
-  prevIcon: <span aria-hidden="true" className="carousel-control-prev-icon" />,
-  prevLabel: 'Previous',
-
-  nextIcon: <span aria-hidden="true" className="carousel-control-next-icon" />,
-  nextLabel: 'Next',
-};
-
 function isVisible(element) {
   if (
     !element ||
@@ -218,35 +198,39 @@ function CarouselFunc(uncontrolledProps: CarouselProps, ref) {
     // Need to define the default "as" during prop destructuring to be compatible with styled-components github.com/react-bootstrap/react-bootstrap/issues/3595
     as: Component = 'div',
     bsPrefix,
-    slide,
-    fade,
-    controls,
-    indicators,
+    slide = true,
+    fade = false,
+    controls = true,
+    indicators = true,
     activeIndex,
     onSelect,
     onSlide,
     onSlid,
-    interval,
-    keyboard,
+    interval = 5000,
+    keyboard = true,
     onKeyDown,
-    pause,
+    pause = 'hover' as CarouselProps['pause'],
     onMouseOver,
     onMouseOut,
-    wrap,
-    touch,
+    wrap = true,
+    touch = true,
     onTouchStart,
     onTouchMove,
     onTouchEnd,
-    prevIcon,
-    prevLabel,
-    nextIcon,
-    nextLabel,
+    prevIcon = <span aria-hidden="true" className="carousel-control-prev-icon" />,
+    prevLabel = 'Previous',
+    nextIcon = <span aria-hidden="true" className="carousel-control-next-icon" />,
+    nextLabel = 'Next',
+    indicatorLabels = [] as string[],
     className,
     children,
     ...props
-  } = useUncontrolled(uncontrolledProps, {
-    activeIndex: 'onSelect',
-  });
+  } = useUncontrolled(
+    { defaultActiveIndex: 0, ...uncontrolledProps },
+    {
+      activeIndex: 'onSelect',
+    },
+  );
 
   const prefix = useBootstrapPrefix(bsPrefix, 'carousel');
 
@@ -618,7 +602,6 @@ const Carousel: Carousel = (React.forwardRef(
 
 Carousel.displayName = 'Carousel';
 Carousel.propTypes = propTypes;
-Carousel.defaultProps = defaultProps;
 
 Carousel.Caption = CarouselCaption;
 Carousel.Item = CarouselItem;

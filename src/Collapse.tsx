@@ -141,15 +141,6 @@ const propTypes = {
   role: PropTypes.string,
 };
 
-const defaultProps = {
-  in: false,
-  timeout: 300,
-  mountOnEnter: false,
-  unmountOnExit: false,
-  appear: false,
-  getDimensionValue: getDefaultDimensionValue,
-};
-
 const Collapse = React.forwardRef(
   (
     {
@@ -162,6 +153,11 @@ const Collapse = React.forwardRef(
       children,
       dimension = 'height',
       getDimensionValue = getDefaultDimensionValue,
+      in: inProp = false,
+      timeout = 300,
+      mountOnEnter = false,
+      unmountOnExit = false,
+      appear = false,
       ...props
     }: CollapseProps,
     ref,
@@ -249,7 +245,5 @@ const Collapse = React.forwardRef(
 
 // @ts-ignore
 Collapse.propTypes = propTypes;
-// @ts-ignore
-Collapse.defaultProps = defaultProps;
 
 export default Collapse;
