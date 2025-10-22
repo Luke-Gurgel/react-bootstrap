@@ -225,7 +225,7 @@ function CarouselFunc(uncontrolledProps: CarouselProps, ref) {
       <span aria-hidden="true" className="carousel-control-next-icon" />
     ),
     nextLabel = 'Next',
-    indicatorLabels = [] as string[],
+    // indicatorLabels = [] as string[],
     className,
     children,
     ...props

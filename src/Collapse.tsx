@@ -141,7 +141,10 @@ const propTypes = {
   role: PropTypes.string,
 };
 
-const Collapse = React.forwardRef(
+const Collapse = React.forwardRef<
+  React.ComponentRef<typeof Transition>,
+  CollapseProps
+>(
   (
     {
       onEnter,
@@ -154,10 +157,10 @@ const Collapse = React.forwardRef(
       dimension = 'height',
       getDimensionValue = getDefaultDimensionValue,
       in: inProp = false,
-      timeout = 300,
-      mountOnEnter = false,
-      unmountOnExit = false,
-      appear = false,
+      // timeout = 300,
+      // mountOnEnter = false,
+      // unmountOnExit = false,
+      // appear = false,
       ...props
     }: CollapseProps,
     ref,
@@ -216,28 +219,29 @@ const Collapse = React.forwardRef(
 
     return (
       <Transition
-        // @ts-ignore
         ref={ref}
         addEndListener={transitionEndListener}
         {...props}
-        aria-expanded={props.role ? props.in : null}
+        aria-expanded={props.role ? inProp : null}
         onEnter={handleEnter}
         onEntering={handleEntering}
         onEntered={handleEntered}
         onExit={handleExit}
         onExiting={handleExiting}
       >
-        {(state, innerProps) => {
-          return React.cloneElement(children as any, {
-            ...innerProps,
-            className: classNames(
-              className,
-              (children as any).props.className,
-              collapseStyles[state],
-              computedDimension === 'width' && 'width',
-            ),
-          });
-        }}
+        {
+          ((state: any, innerProps: any) => {
+            return React.cloneElement(children as React.ReactElement, {
+              ...innerProps,
+              className: classNames(
+                className,
+                (children as React.ReactElement).props.className,
+                collapseStyles[state],
+                computedDimension === 'width' && 'width',
+              ),
+            });
+          }) as React.ComponentProps<typeof Transition>['children']
+        }
       </Transition>
     );
   },
