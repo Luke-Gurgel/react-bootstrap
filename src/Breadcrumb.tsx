@@ -37,7 +37,7 @@ const propTypes = {
   as: PropTypes.elementType,
 };
 
-const Breadcrumb: Breadcrumb = (React.forwardRef(
+const Breadcrumb: Breadcrumb = React.forwardRef(
   (
     {
       bsPrefix,
@@ -61,7 +61,7 @@ const Breadcrumb: Breadcrumb = (React.forwardRef(
       </Component>
     );
   },
-) as unknown) as Breadcrumb;
+) as unknown as Breadcrumb;
 
 Breadcrumb.displayName = 'Breadcrumb';
 Breadcrumb.propTypes = propTypes;

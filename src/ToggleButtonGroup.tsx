@@ -79,7 +79,7 @@ const propTypes = {
   vertical: PropTypes.bool,
 };
 
-const ToggleButtonGroup: ToggleButtonGroup<any> = (React.forwardRef(
+const ToggleButtonGroup: ToggleButtonGroup<any> = React.forwardRef(
   (props: ToggleButtonGroupProps<any>, ref) => {
     const {
       children,
@@ -141,7 +141,7 @@ const ToggleButtonGroup: ToggleButtonGroup<any> = (React.forwardRef(
       </ButtonGroup>
     );
   },
-) as unknown) as ToggleButtonGroup<any>;
+) as unknown as ToggleButtonGroup<any>;
 
 ToggleButtonGroup.propTypes = propTypes;
 ToggleButtonGroup.Button = ToggleButton;

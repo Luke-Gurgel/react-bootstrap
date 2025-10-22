@@ -217,9 +217,13 @@ function CarouselFunc(uncontrolledProps: CarouselProps, ref) {
     onTouchStart,
     onTouchMove,
     onTouchEnd,
-    prevIcon = <span aria-hidden="true" className="carousel-control-prev-icon" />,
+    prevIcon = (
+      <span aria-hidden="true" className="carousel-control-prev-icon" />
+    ),
     prevLabel = 'Previous',
-    nextIcon = <span aria-hidden="true" className="carousel-control-next-icon" />,
+    nextIcon = (
+      <span aria-hidden="true" className="carousel-control-next-icon" />
+    ),
     nextLabel = 'Next',
     indicatorLabels = [] as string[],
     className,
@@ -596,9 +600,9 @@ function CarouselFunc(uncontrolledProps: CarouselProps, ref) {
   );
 }
 
-const Carousel: Carousel = (React.forwardRef(
+const Carousel: Carousel = React.forwardRef(
   CarouselFunc,
-) as unknown) as Carousel;
+) as unknown as Carousel;
 
 Carousel.displayName = 'Carousel';
 Carousel.propTypes = propTypes;

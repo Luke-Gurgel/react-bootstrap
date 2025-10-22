@@ -145,7 +145,7 @@ const propTypes = {
   role: PropTypes.string,
 };
 
-const Navbar: Navbar = (React.forwardRef((props: NavbarProps, ref) => {
+const Navbar: Navbar = React.forwardRef((props: NavbarProps, ref) => {
   const {
     bsPrefix: initialBsPrefix,
     expand = true,
@@ -219,7 +219,7 @@ const Navbar: Navbar = (React.forwardRef((props: NavbarProps, ref) => {
       </SelectableContext.Provider>
     </NavbarContext.Provider>
   );
-}) as unknown) as Navbar;
+}) as unknown as Navbar;
 
 Navbar.propTypes = propTypes;
 Navbar.displayName = 'Navbar';

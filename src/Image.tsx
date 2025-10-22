@@ -43,7 +43,15 @@ export const propTypes = {
 
 const Image = React.forwardRef<HTMLImageElement, ImageProps>(
   (
-    { bsPrefix, className, fluid = false, rounded = false, roundedCircle = false, thumbnail = false, ...props },
+    {
+      bsPrefix,
+      className,
+      fluid = false,
+      rounded = false,
+      roundedCircle = false,
+      thumbnail = false,
+      ...props
+    },
     ref,
   ) => {
     bsPrefix = useBootstrapPrefix(bsPrefix, 'img');

@@ -116,7 +116,7 @@ const propTypes = {
   onKeyDown: PropTypes.func,
 };
 
-const Nav: Nav = (React.forwardRef((uncontrolledProps: NavProps, ref) => {
+const Nav: Nav = React.forwardRef((uncontrolledProps: NavProps, ref) => {
   const {
     as = 'div',
     bsPrefix: initialBsPrefix,
@@ -166,7 +166,7 @@ const Nav: Nav = (React.forwardRef((uncontrolledProps: NavProps, ref) => {
       {children}
     </AbstractNav>
   );
-}) as unknown) as Nav;
+}) as unknown as Nav;
 
 Nav.displayName = 'Nav';
 Nav.propTypes = propTypes;

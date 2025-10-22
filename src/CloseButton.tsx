@@ -13,7 +13,10 @@ const propTypes = {
 };
 
 const CloseButton = React.forwardRef<HTMLButtonElement, CloseButtonProps>(
-  ({ label = 'Close', onClick, className, ...props }: CloseButtonProps, ref) => (
+  (
+    { label = 'Close', onClick, className, ...props }: CloseButtonProps,
+    ref,
+  ) => (
     <button
       ref={ref}
       type="button"

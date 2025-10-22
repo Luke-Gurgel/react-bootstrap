@@ -14,7 +14,7 @@ interface BsPrefixOptions<As extends React.ElementType = 'div'> {
 
 // TODO: emstricten & fix the typing here! `createWithBsPrefix<TElementType>...`
 export default function createWithBsPrefix<
-  As extends React.ElementType = 'div'
+  As extends React.ElementType = 'div',
 >(
   prefix: string,
   {
@@ -29,16 +29,17 @@ export default function createWithBsPrefix<
       ref,
     ) => {
       const resolvedPrefix = useBootstrapPrefix(bsPrefix, prefix);
+      // Merge defaultProps into props if provided
+      const mergedProps = defaultProps ? { ...defaultProps, ...props } : props;
       return (
         <Tag
           ref={ref}
           className={classNames(className, resolvedPrefix)}
-          {...props}
+          {...mergedProps}
         />
       );
     },
   );
-  BsComponent.defaultProps = defaultProps as any;
   BsComponent.displayName = displayName;
   return BsComponent as any;
 }

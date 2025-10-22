@@ -55,7 +55,7 @@ const propTypes = {
   as: PropTypes.elementType,
 };
 
-const ListGroup: ListGroup = (React.forwardRef((props: ListGroupProps, ref) => {
+const ListGroup: ListGroup = React.forwardRef((props: ListGroupProps, ref) => {
   const {
     className,
     bsPrefix: initialBsPrefix,
@@ -96,7 +96,7 @@ const ListGroup: ListGroup = (React.forwardRef((props: ListGroupProps, ref) => {
       )}
     />
   );
-}) as unknown) as ListGroup;
+}) as unknown as ListGroup;
 
 ListGroup.propTypes = propTypes;
 ListGroup.displayName = 'ListGroup';
